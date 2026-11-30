@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#13294d">
+  <meta name="description" content="BACAZO – Lịch, dự báo tỷ số và đối chiếu kết quả bóng đá.">
+  <title>BACAZO | DựBáo2</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <div id="app">
+    <header class="site-header">
+      <div class="brand" aria-label="BACAZO V1"><span class="brand-ball" aria-hidden="true">⚽</span><span>BACAZO</span><small>V1</small></div>
+      <div class="nav-divider"></div>
+      <nav class="primary-nav" id="primary-nav" aria-label="Điều hướng chính">
+        <button type="button" data-route="tong-quan" class="nav-button"><span class="nav-icon">⌂</span> Trang chủ (Dự báo)</button>
+        <a id="daily-review-nav" class="nav-button" href="./daily-review/">Đối chiếu</a>
+        <button type="button" data-route="ket-qua" class="nav-button">Kết quả</button>
+      </nav>
+      <div class="header-right">
+        <span class="header-date">◫ <span id="header-date">GITHUB PAGES</span></span>
+      </div>
+    </header>
+    <div class="demo-banner"><b>BACAZO · DỮ LIỆU CÔNG KHAI</b><span>Đang đọc bản dữ liệu đã công bố</span><span class="banner-status">Đang tải</span></div>
+    <main class="app-content" id="view" tabindex="-1" aria-live="polite"></main>
+    <footer class="footer"><span>BACAZO · Dự báo và đối chiếu bóng đá</span><span>Dữ liệu đã công bố · Giờ Việt Nam</span></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
