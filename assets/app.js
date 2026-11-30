@@ -62,12 +62,23 @@ const branchKey=x=>x?JSON.stringify([x.store_id,x.epoch]):'';
 const contextKey=x=>x?JSON.stringify([x.instance,x.store_id,x.epoch]):'';
 const validCP=cp=>Array.isArray(cp)&&cp.length===2&&Number.isSafeInteger(cp[0])&&cp[0]>=0&&typeof cp[1]==='string'&&/^[a-f0-9]{64}$/.test(cp[1]);
 const follows=(next,old)=>next[0]>old[0]||(next[0]===old[0]&&next[1]===old[1]);
+async function readPublishedHome(){
+ const url='https://thienvan99.github.io/bacazo/data/state.json';
+ for(const cache of ['no-cache','reload']){
+  try{
+   const response=await fetch(url,{cache,signal:AbortSignal.timeout(10000)});
+   if(!response.ok||!response.headers.get('Content-Type')?.includes('application/json'))continue;
+   const snapshot=await response.json();
+   if(snapshot.instance==='bacazo-github-pages'&&Array.isArray(snapshot.fixtures))return snapshot;
+  }catch{}
+ }
+ throw Error('Chưa tải được bản dữ liệu đã công bố. Vui lòng thử tải lại trang.');
+}
 async function refresh(preserve=false,mandatory=false){
  if(mutationBusy&&!mandatory)return false;
  const generation=syncGeneration,ticket=++readIssued,current=()=>generation===syncGeneration&&ticket===readIssued;
  try{
-  const next=await request("https://thienvan99.github.io/bacazo/data/state.json");if(!current())return false;
-  if(next.instance!=='bacazo-github-pages'||!Array.isArray(next.fixtures))throw Error('Bản dữ liệu công khai không hợp lệ.');
+  const next=await readPublishedHome();if(!current())return false;
   next.forecast2_leagues=[["ar.1","Liga Profesional Argentina"],["at.1","Austrian Bundesliga"],["au.1","A-League Úc"],["be.1","First Division A"],["br.1","Série A Brazil"],["br.2","Série B Brazil"],["ch.1","Swiss Super League"],["de.1","Bundesliga"],["de.2","2. Bundesliga"],["de.3","3. Liga Đức"],["dk.1","Superliga Đan Mạch"],["en.1","Premier League"],["en.2","Championship"],["en.3","League One"],["en.4","League Two"],["es.1","La Liga"],["es.2","Segunda División"],["fr.1","Ligue 1"],["fr.2","Ligue 2"],["gr.1","Super League Hy Lạp"],["it.1","Serie A"],["it.2","Serie B"],["jp.1","J1 League Nhật Bản"],["mls","MLS"],["mx.1","Liga MX"],["nl.1","Eredivisie"],["no.1","Eliteserien"],["pl.1","Ekstraklasa"],["pt.1","Primeira Liga"],["ru.1","Premier League Nga"],["sco.1","Scottish Premiership"],["se.1","Allsvenskan"],["tr.1","Süper Lig"],["uefa.cl","Champions League"],["uefa.conf","Conference League"],["uefa.el","Europa League"]];
   next.forecast2_league_aliases={"en":"en.1","es":"es.1","de":"de.1","it":"it.1","fr":"fr.1","nl":"nl.1","pt":"pt.1"};
   if(!['SYNTHETIC_ONLY_NOT_ADMITTED','ONLINE_PREVIEW_NOT_ADMITTED','LIVE_CAPTURE_VIEW_NOT_ADMITTED'].includes(next.scope)||typeof next.instance!=='string'||!next.instance)throw Error('scope/instance mismatch');
