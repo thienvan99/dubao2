@@ -118,7 +118,7 @@
     const orderedRows = ordered(rows, query.get('sort') || 'home_desc');
     return {
       totals: stats, periods, leagues, page, page_size: 100, row_count: rows.length,
-      rows: orderedRows.slice((page - 1) * 100, page * 100),
+      rows: await window.bacazoSavedScorelines.review(orderedRows.slice((page - 1) * 100, page * 100)),
       history_added_count: 0, audit_events: [],
       storage: {status: 'Bản dữ liệu ngày ' + index.today, last_error: null}
     };
